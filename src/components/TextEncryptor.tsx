@@ -367,12 +367,12 @@ export default function TextEncryptor({ locale = "es" }: Props) {
     <div className="w-full max-w-2xl mx-auto space-y-4">
       {/* Header */}
       <div className="flex items-center gap-3 mb-2">
-        <MdEnhancedEncryption className="text-violet-400 text-3xl flex-shrink-0" />
+        <MdEnhancedEncryption className="text-primary text-3xl flex-shrink-0" />
         <div>
           <h2 className="text-xl font-bold text-white leading-tight">
             {isEs ? "Cifrador de Texto y Archivos" : "Text & File Encryptor"}
           </h2>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-text-muted">
             AES-256-GCM · PBKDF2 ·{" "}
             {isEs ? "100% en el navegador" : "100% in browser"}
           </p>
@@ -390,13 +390,13 @@ export default function TextEncryptor({ locale = "es" }: Props) {
       </div>
 
       {/* Tabs */}
-      <div className="flex rounded-lg bg-zinc-800 p-1 gap-1">
+      <div className="flex rounded-lg bg-surface/60 p-1 gap-1">
         <button
           onClick={() => setTab("text")}
           className={`flex-1 rounded-md py-2 px-4 text-sm font-medium transition-colors ${
             tab === "text"
-              ? "bg-violet-600 text-white shadow"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-primary text-white shadow"
+              : "text-text-muted hover:text-white"
           }`}
         >
           {isEs ? "Texto / Text" : "Text / Texto"}
@@ -405,8 +405,8 @@ export default function TextEncryptor({ locale = "es" }: Props) {
           onClick={() => setTab("file")}
           className={`flex-1 rounded-md py-2 px-4 text-sm font-medium transition-colors ${
             tab === "file"
-              ? "bg-violet-600 text-white shadow"
-              : "text-zinc-400 hover:text-white"
+              ? "bg-primary text-white shadow"
+              : "text-text-muted hover:text-white"
           }`}
         >
           {isEs ? "Archivo / File" : "File / Archivo"}
@@ -418,7 +418,7 @@ export default function TextEncryptor({ locale = "es" }: Props) {
         <div className="space-y-4">
           {/* Plaintext */}
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-300">
+            <label className="mb-1.5 block text-sm font-medium text-text-muted">
               {isEs ? "Texto plano" : "Plaintext"}
             </label>
             <textarea
@@ -430,13 +430,13 @@ export default function TextEncryptor({ locale = "es" }: Props) {
                   : "Type or paste your text here..."
               }
               rows={5}
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500 resize-y"
+              className="w-full rounded-lg border border-border/40 bg-surface/80 px-3 py-2 text-sm text-white placeholder-text-muted/40 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-y"
             />
           </div>
 
           {/* Password */}
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-300">
+            <label className="mb-1.5 block text-sm font-medium text-text-muted">
               {isEs ? "Contraseña" : "Password"}
             </label>
             <div className="relative">
@@ -447,12 +447,12 @@ export default function TextEncryptor({ locale = "es" }: Props) {
                 placeholder={
                   isEs ? "Contraseña de cifrado" : "Encryption password"
                 }
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 pr-10 text-sm text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500"
+                className="w-full rounded-lg border border-border/40 bg-surface/80 px-3 py-2 pr-10 text-sm text-white placeholder-text-muted/40 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
               <button
                 type="button"
                 onClick={() => setShowTextPass((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-white transition-colors"
                 aria-label={showTextPass ? "Hide password" : "Show password"}
               >
                 {showTextPass ? <FiEyeOff size={16} /> : <FiEye size={16} />}
@@ -469,12 +469,12 @@ export default function TextEncryptor({ locale = "es" }: Props) {
                       className={`h-1.5 flex-1 rounded-full transition-colors ${
                         i < textStrength
                           ? strengthColor[textStrength]
-                          : "bg-zinc-700"
+                          : "bg-border/40"
                       }`}
                     />
                   ))}
                 </div>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-text-muted">
                   {isEs
                     ? strengthLabelEs[textStrength]
                     : strengthLabelEn[textStrength]}
@@ -488,7 +488,7 @@ export default function TextEncryptor({ locale = "es" }: Props) {
             <button
               onClick={handleEncryptText}
               disabled={textLoading !== null || !plaintext.trim()}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/80 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {textLoading === "enc" ? (
                 <>
@@ -505,7 +505,7 @@ export default function TextEncryptor({ locale = "es" }: Props) {
             <button
               onClick={handleDecryptText}
               disabled={textLoading !== null || !ciphertext.trim()}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-600 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface/60 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-surface/80 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {textLoading === "dec" ? (
                 <>
@@ -531,13 +531,13 @@ export default function TextEncryptor({ locale = "es" }: Props) {
           {/* Output */}
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label className="text-sm font-medium text-zinc-300">
+              <label className="text-sm font-medium text-text-muted">
                 {isEs ? "Texto cifrado (Base64)" : "Ciphertext (Base64)"}
               </label>
               <button
                 onClick={handleCopy}
                 disabled={!ciphertext}
-                className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-white disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-text-muted transition-colors hover:bg-surface/60 hover:text-white disabled:opacity-40"
               >
                 {copied ? (
                   <>
@@ -553,21 +553,20 @@ export default function TextEncryptor({ locale = "es" }: Props) {
               </button>
             </div>
             <textarea
-              readOnly
               value={ciphertext}
               onChange={(e) => setCiphertext(e.target.value)}
               placeholder={
                 isEs
-                  ? "El resultado aparecerá aquí..."
-                  : "Result will appear here..."
+                  ? "El resultado aparecerá aquí. También puedes pegar texto cifrado para descifrarlo."
+                  : "Result will appear here. You can also paste ciphertext here to decrypt it."
               }
               rows={5}
-              className="w-full rounded-lg border border-zinc-700 bg-zinc-900/50 px-3 py-2 text-sm text-zinc-300 placeholder-zinc-600 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500 resize-y font-mono"
+              className="w-full rounded-lg border border-border/40 bg-surface/40 px-3 py-2 text-sm text-white placeholder-text-muted/40 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-y font-mono"
             />
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="mt-1 text-xs text-text-muted/60">
               {isEs
-                ? "Puedes pegar texto cifrado aquí para descifrarlo."
-                : "You can paste ciphertext here to decrypt it."}
+                ? "Cifra arriba → aparece aquí. O pega tu texto cifrado aquí → pulsa Descifrar."
+                : "Encrypt above → appears here. Or paste your ciphertext here → click Decrypt."}
             </p>
           </div>
         </div>
@@ -584,31 +583,31 @@ export default function TextEncryptor({ locale = "es" }: Props) {
             onClick={() => fileInputRef.current?.click()}
             className={`flex cursor-pointer flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed px-4 py-8 transition-colors ${
               isDragging
-                ? "border-violet-500 bg-violet-900/20"
-                : "border-zinc-700 bg-zinc-900/50 hover:border-zinc-500"
+                ? "border-primary bg-primary/10"
+                : "border-border/40 bg-surface/40 hover:border-border/60"
             }`}
           >
             <FiUpload
               size={28}
-              className={isDragging ? "text-violet-400" : "text-zinc-500"}
+              className={isDragging ? "text-primary" : "text-text-muted/60"}
             />
             {file ? (
               <div className="text-center">
                 <p className="text-sm font-medium text-white break-all">
                   {file.name}
                 </p>
-                <p className="text-xs text-zinc-400 mt-0.5">
+                <p className="text-xs text-text-muted mt-0.5">
                   {formatBytes(file.size)}
                 </p>
               </div>
             ) : (
               <div className="text-center">
-                <p className="text-sm text-zinc-300">
+                <p className="text-sm text-text-muted">
                   {isEs
                     ? "Arrastra un archivo o haz clic"
                     : "Drop a file or click to select"}
                 </p>
-                <p className="text-xs text-zinc-500 mt-0.5">
+                <p className="text-xs text-text-muted/60 mt-0.5">
                   {isEs
                     ? "Cualquier tipo de archivo"
                     : "Any file type accepted"}
@@ -634,7 +633,7 @@ export default function TextEncryptor({ locale = "es" }: Props) {
 
           {/* File password */}
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-zinc-300">
+            <label className="mb-1.5 block text-sm font-medium text-text-muted">
               {isEs ? "Contraseña" : "Password"}
             </label>
             <div className="relative">
@@ -645,12 +644,12 @@ export default function TextEncryptor({ locale = "es" }: Props) {
                 placeholder={
                   isEs ? "Contraseña de cifrado" : "Encryption password"
                 }
-                className="w-full rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 pr-10 text-sm text-white placeholder-zinc-500 focus:border-violet-500 focus:outline-none focus:ring-1 focus:ring-violet-500"
+                className="w-full rounded-lg border border-border/40 bg-surface/80 px-3 py-2 pr-10 text-sm text-white placeholder-text-muted/40 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
               <button
                 type="button"
                 onClick={() => setShowFilePass((v) => !v)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white transition-colors"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-white transition-colors"
                 aria-label={showFilePass ? "Hide password" : "Show password"}
               >
                 {showFilePass ? <FiEyeOff size={16} /> : <FiEye size={16} />}
@@ -667,12 +666,12 @@ export default function TextEncryptor({ locale = "es" }: Props) {
                       className={`h-1.5 flex-1 rounded-full transition-colors ${
                         i < fileStrength
                           ? strengthColor[fileStrength]
-                          : "bg-zinc-700"
+                          : "bg-border/40"
                       }`}
                     />
                   ))}
                 </div>
-                <p className="text-xs text-zinc-400">
+                <p className="text-xs text-text-muted">
                   {isEs
                     ? strengthLabelEs[fileStrength]
                     : strengthLabelEn[fileStrength]}
@@ -686,7 +685,7 @@ export default function TextEncryptor({ locale = "es" }: Props) {
             <button
               onClick={handleEncryptFile}
               disabled={fileLoading || !file}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-primary/80 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {fileLoading ? (
                 <>
@@ -703,7 +702,7 @@ export default function TextEncryptor({ locale = "es" }: Props) {
             <button
               onClick={handleDecryptFile}
               disabled={fileLoading || !file || !file.name.endsWith(".enc")}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-zinc-700 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-zinc-600 disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-surface/60 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-surface/80 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {fileLoading ? (
                 <>
@@ -720,7 +719,7 @@ export default function TextEncryptor({ locale = "es" }: Props) {
           </div>
 
           {file && !file.name.endsWith(".enc") && (
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-text-muted/60">
               {isEs
                 ? "Para descifrar, selecciona un archivo con extensión .enc"
                 : "To decrypt, select a file with .enc extension"}
@@ -729,9 +728,9 @@ export default function TextEncryptor({ locale = "es" }: Props) {
 
           {/* File loading progress */}
           {fileLoading && (
-            <div className="flex items-center gap-3 rounded-lg border border-violet-700/40 bg-violet-900/20 px-4 py-3">
-              <span className="inline-block h-5 w-5 flex-shrink-0 animate-spin rounded-full border-2 border-violet-400 border-t-transparent" />
-              <span className="text-sm text-violet-300">
+            <div className="flex items-center gap-3 rounded-lg border border-primary/20 bg-primary/10 px-4 py-3">
+              <span className="inline-block h-5 w-5 flex-shrink-0 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+              <span className="text-sm text-primary/80">
                 {isEs
                   ? "Procesando archivo con AES-256-GCM..."
                   : "Processing file with AES-256-GCM..."}
@@ -749,10 +748,10 @@ export default function TextEncryptor({ locale = "es" }: Props) {
       )}
 
       {/* ── Technical info panel ── */}
-      <div className="rounded-lg border border-zinc-700 bg-zinc-900/50">
+      <div className="rounded-lg border border-border/40 bg-surface/40">
         <button
           onClick={() => setShowTechPanel((v) => !v)}
-          className="flex w-full items-center justify-between px-4 py-3 text-sm text-zinc-400 hover:text-white transition-colors"
+          className="flex w-full items-center justify-between px-4 py-3 text-sm text-text-muted hover:text-white transition-colors"
         >
           <span className="flex items-center gap-2 font-medium">
             <FiInfo size={15} />
@@ -768,7 +767,7 @@ export default function TextEncryptor({ locale = "es" }: Props) {
         </button>
 
         {showTechPanel && (
-          <div className="border-t border-zinc-700 px-4 py-4 space-y-3">
+          <div className="border-t border-border/40 px-4 py-4 space-y-3">
             <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
               {[
                 [
@@ -789,14 +788,14 @@ export default function TextEncryptor({ locale = "es" }: Props) {
                 [isEs ? "Longitud de clave" : "Key length", "256-bit"],
               ].map(([label, value]) => (
                 <div key={label} className="flex flex-col">
-                  <span className="text-xs text-zinc-500">{label}</span>
-                  <span className="font-mono text-xs text-violet-300">
+                  <span className="text-xs text-text-muted/60">{label}</span>
+                  <span className="font-mono text-xs text-primary/80">
                     {value}
                   </span>
                 </div>
               ))}
             </div>
-            <p className="text-xs text-zinc-400 border-t border-zinc-700 pt-3">
+            <p className="text-xs text-text-muted border-t border-border/40 pt-3">
               🔒{" "}
               {isEs
                 ? "100% en el navegador. Nada sale de tu dispositivo."

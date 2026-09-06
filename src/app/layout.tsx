@@ -1,22 +1,34 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://miguelacm.es/tools/text-encryptor";
+
 export const metadata: Metadata = {
-  title: "AES Text Encryptor — Encriptador AES-256 Online",
-  description: "Cifra texto y archivos con AES-256-GCM y PBKDF2. Privacidad total. Sin registro, 100% en el navegador.",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "AES Text Encryptor — Free Online Tool", template: "%s | AES Text Encryptor" },
+  description: "Encrypt text and files with AES-256-GCM and PBKDF2. 100% in browser. Data never leaves your device.",
+  authors: [{ name: "Miguel Ángel Colorado Marin", url: "https://miguelacm.es" }],
+  creator: "Miguel Ángel Colorado Marin",
+  openGraph: { title: "AES Text Encryptor — Free Online Tool", description: "Encrypt text and files with AES-256-GCM and PBKDF2. 100% in browser. Data never leaves your device.", url: SITE_URL, siteName: "AES Text Encryptor — MACM", type: "website" },
+  twitter: { card: "summary_large_image", title: "AES Text Encryptor — Free Online Tool", description: "Encrypt text and files with AES-256-GCM and PBKDF2. 100% in browser. Data never leaves your device." },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es">
-      <head><link rel="author" href="https://miguelacm.es" /></head>
-      <body>
+    <html lang="en">
+      <head>
+        <link rel="author" href="https://miguelacm.es" />
+        <meta name="author" content="Miguel Ángel Colorado Marin" />
+        <meta name="copyright" content="Miguel Ángel Colorado Marin — miguelacm.es" />
+      </head>
+      <body className="antialiased">
         {children}
-        <footer style={{ textAlign: "center", padding: "2rem 1rem", fontSize: "0.75rem", color: "var(--color-text-muted)", borderTop: "1px solid var(--color-border)", marginTop: "3rem" }}>
-          Creado por{" "}
-          <a href="https://miguelacm.es" style={{ color: "var(--color-primary)" }}>Miguel Ángel Colorado Marin (MACM)</a>
+        <footer className="pb-8 text-center text-xs text-text-muted/40">
+          ⚡ by{" "}
+          <a href="https://miguelacm.es" target="_blank" rel="noopener noreferrer" className="text-text-muted/60 transition-colors hover:text-text-muted underline-offset-2 hover:underline">MACM · miguelacm.es</a>
           {" · "}
-          <a href="https://github.com/m-a-c-m/TextEncryptor" style={{ color: "var(--color-primary)" }}>GitHub</a>
+          <a href="https://github.com/m-a-c-m/TextEncryptor" target="_blank" rel="noopener noreferrer" className="text-text-muted/60 transition-colors hover:text-text-muted underline-offset-2 hover:underline">Open source</a>
         </footer>
       </body>
     </html>
